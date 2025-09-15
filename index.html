@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stitch Finance App</title>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?display=swap&family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #13a4ec;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1 !important;
+        }
+        /* Custom styles for swipe-to-delete */
+        .swipe-actions {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+
+    <!-- =================================================================
+    ====                          DASHBOARD SCREEN                     ====
+    ================================================================== -->
+    <div id="dashboard-screen" class="relative flex h-auto min-h-screen w-full flex-col justify-between group/design-root overflow-x-hidden">
+        <div class="flex-grow">
+            <div class="flex items-center p-4 pb-2 justify-between">
+                <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-200">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/a/ACg8ocL-5hJ6s2y_XjA_mZvI8aI1aV2j_Q1jZ_Z_A_H_g-w_uA=s96-c-rg-br100");'></div>
+                </div>
+                <h1 class="text-slate-900 text-xl font-bold leading-tight tracking-tight">Dashboard</h1>
+                <div class="flex size-10 shrink-0 items-center justify-center">
+                    <span class="material-symbols-outlined text-slate-500 text-3xl"> notifications </span>
+                </div>
+            </div>
+            <div class="px-4 pt-6 pb-4">
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="flex flex-col gap-1 rounded-lg bg-slate-100 p-3 text-center">
+                        <p class="text-slate-600 text-sm font-medium leading-normal">Daily</p>
+                        <p id="daily-total" class="text-slate-900 text-lg font-bold leading-tight">$0.00</p>
+                    </div>
+                    <div class="flex flex-col gap-1 rounded-lg bg-slate-100 p-3 text-center">
+                        <p class="text-slate-600 text-sm font-medium leading-normal">Weekly</p>
+                        <p id="weekly-total" class="text-slate-900 text-lg font-bold leading-tight">$0.00</p>
+                    </div>
+                    <div class="flex flex-col gap-1 rounded-lg bg-slate-100 p-3 text-center">
+                        <p class="text-slate-600 text-sm font-medium leading-normal">Monthly</p>
+                        <p id="monthly-total" class="text-slate-900 text-lg font-bold leading-tight">$0.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 py-4">
+                <div class="rounded-xl bg-white p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-slate-900 text-lg font-bold leading-tight">Expenses</h3>
+                            <p class="text-slate-500 text-sm">This Month</p>
+                        </div>
+                        <p id="monthly-expense-total" class="text-slate-900 text-2xl font-bold leading-tight">$0.00</p>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <img alt="Pie chart of expenses" class="w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsOIYjL--QlYyp6MTDlL0V8hFypwFaK4VqpXCQtszQW6qlIN8BOgH18g-T3wRTCegEnXTtcPL2v13_gk3EWNuUY3IRQdc8Jnob6NKj4wmaPgui5hh16hFw-TeZvEx27GE4S2HpR_Zz9IScQIFY4v_ETolHxrpQVgZ9ZVkaxJ0Z45xe8DElSPFEgsaD5N-B8mjMUsm5gECmzWDuvUvZP0PQrygjznNZBZfyCg-kQkq7bEJUnFCoU9REsppRb8V5pPgiZbqrxRLRORg" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-3 mt-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#13a4ec]"></div>
+                            <p class="text-slate-600 text-sm font-medium">Food</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#4c809a]"></div>
+                            <p class="text-slate-600 text-sm font-medium">Transport</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#e7eff3]"></div>
+                            <p class="text-slate-600 text-sm font-medium">Entertainment</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#fb923c]"></div>
+                            <p class="text-slate-600 text-sm font-medium">Utilities</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#f472b6]"></div>
+                            <p class="text-slate-600 text-sm font-medium">Shopping</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 py-4">
+                <h3 class="text-slate-900 text-lg font-bold leading-tight mb-3">Quick Actions</h3>
+                <div class="grid grid-cols-3 gap-3">
+                    <button class="flex flex-col items-center justify-center gap-2 rounded-lg py-3 bg-[#13a4ec] text-white" onclick="showScreen('add-transaction-screen')">
+                        <span class="material-symbols-outlined"> add </span>
+                        <span class="text-sm font-bold truncate">Add Expense</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center gap-2 rounded-lg py-3 bg-slate-100 text-slate-900">
+                        <span class="material-symbols-outlined"> remove </span>
+                        <span class="text-sm font-bold truncate">Add Income</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center gap-2 rounded-lg py-3 bg-slate-100 text-slate-900" onclick="showScreen('budget-screen')">
+                        <span class="material-symbols-outlined"> savings </span>
+                        <span class="text-sm font-bold truncate">Set Budget</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Nav -->
+        <div class="sticky bottom-0 left-0 right-0" id="nav-dashboard"></div>
+    </div>
+
+    <!-- =================================================================
+    ====                    ADD TRANSACTION SCREEN                     ====
+    ================================================================== -->
+    <div id="add-transaction-screen" class="hidden relative flex h-auto min-h-screen w-full flex-col justify-between group/design-root overflow-x-hidden">
+        <div>
+            <header class="flex items-center justify-between p-4">
+                <button class="text-slate-800" onclick="showScreen('dashboard-screen')">
+                    <span class="material-symbols-outlined"> close </span>
+                </button>
+                <h1 class="text-slate-800 text-lg font-bold leading-tight tracking-[-0.015em]">Add Transaction</h1>
+                <div class="w-8"></div>
+            </header>
+            <form id="transaction-form" class="p-4 space-y-4">
+                <div class="flex items-center bg-slate-100 rounded-lg p-3">
+                    <span class="text-slate-500 text-2xl font-bold">$</span>
+                    <input id="amount" class="form-input flex-1 w-full text-4xl font-bold bg-transparent border-none text-slate-800 placeholder:text-slate-400 focus:ring-0" placeholder="Amount" type="number" step="0.01" required/>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center bg-slate-100 rounded-lg p-3">
+                        <span class="material-symbols-outlined text-slate-500 mr-2"> category </span>
+                        <select id="category" class="form-select flex-1 w-full bg-transparent border-none text-slate-800 focus:ring-0" required>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Entertainment</option>
+                            <option>Utilities</option>
+                            <option>Shopping</option>
+                            <option>Miscellaneous</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center bg-slate-100 rounded-lg p-3">
+                        <span class="material-symbols-outlined text-slate-500 mr-2"> event </span>
+                        <input id="date" class="form-input flex-1 w-full bg-transparent border-none text-slate-800 focus:ring-0" type="date" required/>
+                    </div>
+                </div>
+                <div class="flex items-center bg-slate-100 rounded-lg p-3">
+                    <span class="material-symbols-outlined text-slate-500 mr-2"> business_center </span>
+                    <input id="description" class="form-input flex-1 w-full bg-transparent border-none text-slate-800 placeholder:text-slate-400 focus:ring-0" placeholder="Description (e.g., Groceries)" type="text" required/>
+                </div>
+                <textarea id="notes" class="form-textarea w-full rounded-lg bg-slate-100 border-none text-slate-800 placeholder:text-slate-400 focus:ring-0 min-h-28 p-3" placeholder="Add a note..."></textarea>
+                 <footer class="p-4 absolute bottom-0 left-0 right-0">
+                    <button type="submit" class="w-full h-12 px-5 flex items-center justify-center rounded-lg bg-[var(--primary-color)] text-white text-base font-bold">
+                      Add Transaction
+                    </button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================
+    ====                   TRANSACTIONS LIST SCREEN                  ====
+    ================================================================== -->
+     <div id="transactions-screen" class="hidden relative flex h-auto min-h-screen w-full flex-col bg-slate-50 group/design-root overflow-x-hidden">
+        <div class="flex-grow">
+            <header class="sticky top-0 z-10 bg-white shadow-sm">
+                <div class="flex items-center p-4">
+                    <button class="flex size-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100" onclick="showScreen('dashboard-screen')">
+                        <span class="material-symbols-outlined"> arrow_back </span>
+                    </button>
+                    <h1 class="flex-1 text-center text-xl font-bold text-slate-900 pr-10">Transactions</h1>
+                </div>
+            </header>
+            <main class="bg-white">
+                <ul id="transaction-list" class="divide-y divide-slate-100">
+                    <!-- Transactions will be dynamically inserted here -->
+                </ul>
+            </main>
+        </div>
+        <!-- Bottom Nav -->
+        <div class="sticky bottom-0 left-0 right-0" id="nav-transactions"></div>
+    </div>
+
+
+    <!-- =================================================================
+    ====                   BUDGET MANAGEMENT SCREEN                  ====
+    ================================================================== -->
+    <div id="budget-screen" class="hidden relative flex h-auto min-h-screen w-full flex-col justify-between group/design-root overflow-x-hidden">
+        <div class="flex flex-col">
+            <header class="flex items-center justify-between p-4 bg-white shadow-sm">
+                <button class="flex items-center justify-center p-2 text-gray-700 rounded-full hover:bg-gray-100" onclick="showScreen('dashboard-screen')">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="text-xl font-bold text-gray-900">Budget</h1>
+                <div class="w-10"></div>
+            </header>
+            <main class="flex-1 p-6 space-y-6 bg-gray-50">
+                <h2 class="text-2xl font-bold text-gray-800">Monthly Budget</h2>
+                <div id="budget-list" class="space-y-4">
+                    <!-- Budgets will be dynamically inserted here -->
+                </div>
+            </main>
+        </div>
+        <!-- Bottom Nav -->
+         <div class="sticky bottom-0 left-0 right-0" id="nav-budget"></div>
+    </div>
+    
+    <!-- =================================================================
+    ====                        JAVASCRIPT LOGIC                       ====
+    ================================================================== -->
+    <script>
+        // =================================================================
+        // =====                  APPLICATION STATE                    =====
+        // =================================================================
+        const appState = {
+            transactions: [
+                { id: 1, description: 'Fresh Foods Market', category: 'Food', amount: 52.30, date: '2025-09-14' },
+                { id: 2, description: 'Cinema City', category: 'Entertainment', amount: 25.00, date: '2025-09-13' },
+                { id: 3, description: 'RideShare Inc.', category: 'Transport', amount: 18.75, date: '2025-09-12' },
+                { id: 4, description: 'Fashion Emporium', category: 'Shopping', amount: 75.20, date: '2025-09-11' },
+                { id: 5, description: 'Utilities Bill', category: 'Utilities', amount: 50.00, date: '2025-09-10' },
+                 { id: 6, description: 'The Cozy Corner Cafe', category: 'Food', amount: 45.50, date: '2025-09-09' }
+            ],
+            budgets: [
+                { category: 'Food', limit: 500, icon: 'restaurant', color: 'blue' },
+                { category: 'Transport', limit: 300, icon: 'directions_car', color: 'green' },
+                { category: 'Entertainment', limit: 200, icon: 'theaters', color: 'purple' },
+                { category: 'Shopping', limit: 150, icon: 'shopping_bag', color: 'red' },
+                { category: 'Utilities', limit: 100, icon: 'receipt_long', color: 'yellow' },
+                { category: 'Miscellaneous', limit: 50, icon: 'help_outline', color: 'indigo' },
+            ]
+        };
+
+        const categoryIcons = {
+            'Food': 'restaurant',
+            'Transport': 'directions_car',
+            'Entertainment': 'movie',
+            'Utilities': 'receipt_long',
+            'Shopping': 'shopping_bag',
+            'Miscellaneous': 'help_outline'
+        };
+
+        const categoryColors = { // Tailwind color classes
+            'Food': 'bg-emerald-100 text-emerald-600',
+            'Transport': 'bg-cyan-100 text-cyan-600',
+            'Entertainment': 'bg-purple-100 text-purple-600',
+            'Utilities': 'bg-orange-100 text-orange-600',
+            'Shopping': 'bg-pink-100 text-pink-600',
+            'Miscellaneous': 'bg-gray-100 text-gray-600'
+        };
+        
+        // =================================================================
+        // =====                     NAVIGATION                        =====
+        // =================================================================
+        const screens = ['dashboard-screen', 'add-transaction-screen', 'transactions-screen', 'budget-screen'];
+        const navs = {
+            'dashboard-screen': 'nav-dashboard',
+            'transactions-screen': 'nav-transactions',
+            'budget-screen': 'nav-budget'
+        }
+
+        function showScreen(screenId) {
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            updateUI(); // Update all UI components when screen changes
+        }
+        
+        // =================================================================
+        // =====                 RENDERING & UI UPDATES                =====
+        // =================================================================
+
+        function renderBottomNav() {
+            const navHTML = (active) => `
+                <div class="flex border-t border-slate-200 bg-white px-4 pt-2 pb-4">
+                    <a class="flex flex-1 flex-col items-center justify-end gap-1 ${active === 'dashboard' ? 'text-[var(--primary-color)]' : 'text-slate-500'}" href="#" onclick="showScreen('dashboard-screen')">
+                        <span class="material-symbols-outlined ${active === 'dashboard' ? 'filled-icon' : ''}">dashboard</span>
+                        <p class="text-xs font-medium ${active === 'dashboard' ? 'font-bold' : ''}">Dashboard</p>
+                    </a>
+                    <a class="flex flex-1 flex-col items-center justify-end gap-1 ${active === 'transactions' ? 'text-[var(--primary-color)]' : 'text-slate-500'}" href="#" onclick="showScreen('transactions-screen')">
+                        <span class="material-symbols-outlined ${active === 'transactions' ? 'filled-icon' : ''}">receipt_long</span>
+                        <p class="text-xs font-medium ${active === 'transactions' ? 'font-bold' : ''}">Transactions</p>
+                    </a>
+                    <a class="flex flex-1 flex-col items-center justify-end gap-1 ${active === 'budget' ? 'text-[var(--primary-color)]' : 'text-slate-500'}" href="#" onclick="showScreen('budget-screen')">
+                        <span class="material-symbols-outlined ${active === 'budget' ? 'filled-icon' : ''}">account_balance_wallet</span>
+                        <p class="text-xs font-medium ${active === 'budget' ? 'font-bold' : ''}">Budget</p>
+                    </a>
+                    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+                        <span class="material-symbols-outlined">leaderboard</span>
+                        <p class="text-xs font-medium">Reports</p>
+                    </a>
+                    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+                        <span class="material-symbols-outlined">person</span>
+                        <p class="text-xs font-medium">Profile</p>
+                    </a>
+                </div>`;
+            
+            document.getElementById('nav-dashboard').innerHTML = navHTML('dashboard');
+            document.getElementById('nav-transactions').innerHTML = navHTML('transactions');
+            document.getElementById('nav-budget').innerHTML = navHTML('budget');
+        }
+
+        function renderTransactions() {
+            const list = document.getElementById('transaction-list');
+            list.innerHTML = ''; // Clear existing list
+            
+            if (appState.transactions.length === 0) {
+                 list.innerHTML = `<li class="p-4 text-center text-slate-500">No transactions yet.</li>`;
+                return;
+            }
+
+            // Sort by date descending
+            const sortedTransactions = [...appState.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            sortedTransactions.forEach(tx => {
+                const colors = categoryColors[tx.category] || 'bg-gray-100 text-gray-600';
+                const icon = categoryIcons[tx.category] || 'help_outline';
+
+                const li = document.createElement('li');
+                li.className = 'group relative overflow-hidden';
+                li.innerHTML = `
+                    <div class="flex w-full items-center justify-between p-4 bg-white swipe-actions">
+                        <div class="flex items-center gap-4">
+                            <div class="flex size-12 shrink-0 items-center justify-center rounded-full ${colors}">
+                                <span class="material-symbols-outlined">${icon}</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900">${tx.description}</p>
+                                <p class="text-sm text-slate-500">${tx.category}</p>
+                            </div>
+                        </div>
+                        <p class="font-medium text-red-600">-$${tx.amount.toFixed(2)}</p>
+                    </div>
+                    <div class="absolute right-0 top-0 flex h-full translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out">
+                        <button class="flex h-full w-16 items-center justify-center bg-red-500 text-white" onclick="deleteTransaction(${tx.id})">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function updateDashboard() {
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const startOfWeek = new Date(now.setDate(now.getDate() - now.getDay())).toISOString().split('T')[0];
+            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
+
+            let daily = 0, weekly = 0, monthly = 0;
+
+            appState.transactions.forEach(tx => {
+                if (tx.date >= startOfMonth) {
+                    monthly += tx.amount;
+                    if (tx.date >= startOfWeek) {
+                        weekly += tx.amount;
+                    }
+                    if (tx.date === today) {
+                        daily += tx.amount;
+                    }
+                }
+            });
+
+            document.getElementById('daily-total').textContent = `$${daily.toFixed(2)}`;
+            document.getElementById('weekly-total').textContent = `$${weekly.toFixed(2)}`;
+            document.getElementById('monthly-total').textContent = `$${monthly.toFixed(2)}`;
+            document.getElementById('monthly-expense-total').textContent = `$${monthly.toFixed(2)}`;
+        }
+        
+        function renderBudgets() {
+            const budgetList = document.getElementById('budget-list');
+            budgetList.innerHTML = '';
+            
+            const now = new Date();
+            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
+            
+            appState.budgets.forEach(budget => {
+                const expensesThisMonth = appState.transactions
+                    .filter(tx => tx.category === budget.category && tx.date >= startOfMonth)
+                    .reduce((sum, tx) => sum + tx.amount, 0);
+
+                const percentage = Math.min((expensesThisMonth / budget.limit) * 100, 100);
+                const percentageDisplay = Math.round((expensesThisMonth / budget.limit) * 100);
+                const overBudget = percentageDisplay > 100;
+                
+                const colorMap = {
+                    blue: 'blue-500', green: 'green-500', purple: 'purple-500', red: 'red-500', yellow: 'yellow-500', indigo: 'indigo-500'
+                };
+                const bgColorMap = {
+                     blue: 'blue-100', green: 'green-100', purple: 'purple-100', red: 'red-100', yellow: 'yellow-100', indigo: 'indigo-100'
+                };
+                
+                const textColor = overBudget ? 'text-red-500' : `text-${colorMap[budget.color]}`;
+                const bGColor = overBudget ? 'bg-red-500' : `bg-${colorMap[budget.color]}`;
+                const iconBgColor = overBudget ? 'bg-red-100' : `bg-${bgColorMap[budget.color]}`;
+                const amountColor = overBudget ? 'text-red-500' : 'text-gray-500';
+
+                const budgetHTML = `
+                <div class="p-4 bg-white rounded-xl shadow-sm ${overBudget ? 'border border-red-500' : ''}">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center justify-center w-12 h-12 ${textColor} ${iconBgColor} rounded-full">
+                                <span class="material-symbols-outlined">${budget.icon}</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">${budget.category}</p>
+                                <p class="text-sm ${amountColor}">$${expensesThisMonth.toFixed(2)} / $${budget.limit.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 ${overBudget ? 'text-red-500' : 'text-gray-800'}">
+                            ${overBudget ? '<span class="material-symbols-outlined">warning</span>' : ''}
+                            <p class="font-semibold">${percentageDisplay}%</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="w-full h-2 bg-gray-200 rounded-full">
+                            <div class="h-2 ${bGColor} rounded-full" style="width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                    ${overBudget ? `<p class="mt-2 text-xs text-red-500">You've exceeded your budget for ${budget.category}.</p>` : ''}
+                </div>`;
+                budgetList.innerHTML += budgetHTML;
+            });
+        }
+        
+        function updateUI() {
+            renderTransactions();
+            updateDashboard();
+            renderBudgets();
+        }
+
+        // =================================================================
+        // =====                  EVENT LISTENERS                      =====
+        // =================================================================
+        document.getElementById('transaction-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            
+            const newTransaction = {
+                id: Date.now(), // Unique ID
+                description: document.getElementById('description').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                category: document.getElementById('category').value,
+                date: document.getElementById('date').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            appState.transactions.push(newTransaction);
+            this.reset();
+            document.getElementById('date').valueAsDate = new Date(); // Reset date to today
+            
+            showScreen('transactions-screen'); // Or 'dashboard-screen'
+        });
+
+        function deleteTransaction(id) {
+            appState.transactions = appState.transactions.filter(tx => tx.id !== id);
+            updateUI();
+        }
+
+        // =================================================================
+        // =====                 INITIALIZATION                      =====
+        // =================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBottomNav();
+            document.getElementById('date').valueAsDate = new Date();
+            showScreen('dashboard-screen');
+        });
+
+    </script>
+</body>
+</html>
